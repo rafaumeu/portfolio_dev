@@ -9,7 +9,7 @@
   },
   "hero": {
     "badge": "Disponível para Trabalho",
-    "headline": "Dev Full Stack • Arquitetura Limpa & DDD",
+    "headline": "Dev Full Stack • Qualidade de Software • IA & Automação",
     "subtitle": "Código limpo, testes rigorosos, arquitetura bem definida. Transformo requisitos complexos em software de produção.",
     "ctaProjects": "Ver Projetos",
     "ctaBlog": "Ler Blog",
@@ -19,10 +19,13 @@
       "mergedThirdParty": "PRs merged em projetos públicos",
       "repos": "Repos públicos",
       "bigTech": "PRs em Big Techs (Vercel, Redux, Dokploy, Mattermost)",
-      "experience": "Anos Exp.",
+      "experience": "Anos de experiência",
       "tests": "Testes automatizados em produtos e projetos",
       "production": "Código em produção com usuários reais",
-      "platforms": "Web · Desktop · Mobile · Smart TV"
+      "platforms": "Web · Desktop · Mobile · Smart TV",
+      "prsAuthored": "PRs autorais no GitHub",
+      "orgRepos": "Repos públicos na org PIANO",
+      "appLanguages": "Idiomas no app PIANO"
     },
     "ctaCV": "Baixar CV"
   },
@@ -32,6 +35,22 @@
     "liveDemo": "Demo ao Vivo",
     "source": "Código",
     "items": {
+      "pianoLouvorja": {
+        "name": "Piano Louvor JA",
+        "description": "Plataforma multiplataforma de louvor: desktop Electron, web PWA, mobile Flutter e API própria Hono. 12 idiomas, distribuição em MS Store, Snap, Flathub e TestFlight, CI em GitHub Actions."
+      },
+      "hiremeAgent": {
+        "name": "HireMe Agent",
+        "description": "Motor de busca de vagas com IA: 22+ scrapers de ATS (500+ execuções/dia, 99,2% de sucesso), análise de currículos, envio IMAP + Nodemailer com HMAC e CLI WebSocket — em Oracle Cloud ARM64."
+      },
+      "agenva": {
+        "name": "AGENVA — Agendamento",
+        "description": "Sistema de agenda e escala de serviços: API com Hono, PostgreSQL, billing Asaas e app Flutter. Case study — código em repositório privado."
+      },
+      "forum": {
+        "name": "Forum DDD",
+        "description": "Fórum full-stack com Domain-Driven Design e Clean Architecture do zero. Fastify + Prisma + testes de unidade e integração + monorepo com turborepo."
+      },
       "tesourosPortal": {
         "name": "Tesouros Portal",
         "description": "Clube de Aventureiros de Jaú gerenciava tudo em papel. PWA offline-first com gamificação (XP, levels), Supabase + PostgreSQL. RBAC, Playwright tests, LGPD compliance."
@@ -43,58 +62,6 @@
       "ignitecall": {
         "name": "IgniteCall",
         "description": "App de agendamento com Google Calendar OAuth, Design System próprio e CI/CD automatizado. Prisma ORM + deploy Vercel."
-      },
-      "devStore": {
-        "name": "DevStore",
-        "description": "E-commerce SSR com Stripe payments, caching inteligente e design responsivo. SSR com ISR + 40% redução no tempo de carregamento."
-      },
-      "forum": {
-        "name": "Forum DDD",
-        "description": "Fórum full-stack com Domain-Driven Design e Clean Architecture do zero. Fastify + Prisma + testes de unidade e integração + monorepo com turborepo."
-      },
-      "hiremeAgent": {
-        "name": "HireMe Agent",
-        "description": "AI-powered job search engine com análise de currículos, envio automatizado via IMAP + Nodemailer, CLI com WebSocket. Contribuidor do Hermes Agent (NousResearch)."
-      },
-      "testQubit": {
-        "name": "TestQubit",
-        "description": "CLI de geração de testes com IA e adaptadores multi-linguagem (TypeScript, Python, Java, C#, Ruby, Rust, Go). Landing page SaaS com Stripe, servidor MCP e integração CI/CD."
-      },
-      "hermesAgent": {
-        "name": "Hermes Agent",
-        "description": "Contribuidor ativo no NousResearch Hermes Agent: envio de PRs para o sistema de skills (25+ skills bundled), delegate_tool com override de model/provider, status bar com quota/rate-limit, ferramentas builtin e skills de excelência em engenharia."
-      },
-      "pianoLouvorja": {
-        "name": "Piano LouvorJA",
-        "description": "71 PRs merged na org pianolouvorja: App desktop Electron multiplataforma (multi-tela, WebSocket/mDNS/Cast), Web PWA (live em app.pianolouvorja.com.br), APK Android/iOS nativo e o site pianolouvorja.com.br. Hardening de segurança, CI/CD com releases multiplataforma e bootstrap do Palco Receiver — integração com TVs smart (repo privado da org)."
-      },
-      "louvorja": {
-        "name": "LouvorJA",
-        "description": "34 PRs merged no ecossistema LouvorJA (org louvorja: API, App e Desktop). Desenvolvimento da API de hinos com catálogo multi-idioma (PT/EN/ES), áudio completo via json_db + sda-hymnal + MIDI, além de contribuições no App e Desktop."
-      },
-      "openHive": {
-        "name": "OpenHive",
-        "description": "4 PRs merged no OpenHive AI: UI de publicação multi-plataforma, CRUD de contas sociais, fluxos OAuth e integrações com MCP tools."
-      },
-      "rocketseatForumHelper": {
-        "name": "Rocketseat Forum Helper",
-        "description": "Chrome Extension MV3 que ajuda alunos da Rocketseat com respostas inteligentes. Publicada na Chrome Web Store, TypeScript, CI/CD, E2E com Playwright."
-      },
-      "jornadaDeserto": {
-        "name": "Jornada no Deserto",
-        "description": "Board game bíblico 3D com Three.js/R3F. Dado interativo, 56 cartas temáticas, ciclo dia/noite, milestones, suporte a gamepad e bots com IA. Next.js 16, 565 testes, build estático."
-      },
-      "louvorjaMobile": {
-        "name": "PIANO LouvorJA Mobile",
-        "description": "App mobile Flutter do PIANO LouvorJA (~83% dos commits): hinos e Bíblia com catálogo offline real, busca global instantânea, fila de downloads persistida com circuit breaker, i18n PT/EN/ES, WCAG AA e artefatos Play Store/iOS no CI."
-      },
-      "omniroute": {
-        "name": "OmniRoute",
-        "description": "18 PRs merged no OmniRoute: proxy LLM OpenAI-compatible com roteamento multi-provider, fallback de modelos e otimizações de performance."
-      },
-      "agenva": {
-        "name": "AGENVA — Agendamento",
-        "description": "Sistema de agendamento para salões e barbearias (Kidev-Tec). F0–F5 entregues via PRs merged: checkout Asaas, confirmação via WhatsApp, link público por slug, lembretes, bloqueios, lista de espera e billing."
       }
     },
     "badges": {
@@ -114,7 +81,7 @@
   },
   "about": {
     "title": "Sobre Mim",
-    "bio": "Sou de Jaú, SP. Comecei a programar em 2024 e já superei 565+ PRs merged, sendo 340+ em projetos de terceiros (Vercel, Redux, Dokploy, Mattermost). Como Tech Lead no PIANO LouvorJA, lidero site, API e qualidade de uma suíte em produção (web, desktop, mobile e Smart TV) com ~1.440 commits.\n\nO que me diferencia: não faço só cursos — coloco código em produção. Meus projetos têm CI/CD, 2.700+ testes automatizados e documentação.\n\nStack principal: TypeScript, React, Next.js, Node.js, Fastify.\nFoco: Clean Architecture, DDD, testes rigorosos.",
+    "bio": "Sou de Jaú, SP. Comecei a programar em 2024 e já criei {{prsAuthored}} pull requests no GitHub, entre projetos próprios e de terceiros (Vercel, Redux, Dokploy, Mattermost). Como Tech Lead no Piano Louvor JA, lidero site, API e qualidade de uma suíte em produção (web, desktop, mobile e Smart TV).\n\nO que me diferencia: não faço só cursos — coloco código em produção. Meus projetos têm CI/CD, 2.700+ testes automatizados e documentação.\n\nStack principal: TypeScript, React, Next.js, Node.js, Fastify.\nFoco: Clean Architecture, DDD, testes rigorosos.",
     "techStack": "Tecnologias",
     "skillGroups": {
       "principal": "Principal",
@@ -250,8 +217,8 @@
     "viewPr": "Ver Pull Request"
   },
   "piano": {
-    "title": "PIANO LouvorJA — Produto em Produção",
-    "subtitle": "Co-criador do PIANO LouvorJA: ecossistema de apoio a cultos da Igreja Adventista (liturgia, hinos, bíblia, projeção multi-tela). Sistema vivo, com usuários reais nos cultos de fim de semana.",
+    "titleSuffix": "Produto em Produção",
+    "subtitle": "Co-criador do Piano Louvor JA: ecossistema de apoio a cultos da Igreja Adventista (liturgia, hinos, bíblia, projeção multi-tela). Sistema vivo, com usuários reais nos cultos de fim de semana.",
     "badgeProduction": "em produção",
     "badgeReleases": "releases publicadas",
     "badgePlatforms": "plataformas (desktop, web, mobile, TV)",

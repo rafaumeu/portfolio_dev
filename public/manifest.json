@@ -1,0 +1,11 @@
+{
+  "name": "Rafael Dias Zendron — Portfolio",
+  "short_name": "RZendron",
+  "description": "Full Stack Developer | Software Quality | AI & Automation",
+  "start_url": "/",
+  "display": "standalone",
+  "icons": [
+    { "src": "/favicon-16x16.png", "sizes": "16x16", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
