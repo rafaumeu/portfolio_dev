@@ -74,7 +74,7 @@
 .piano-card-share {
 	font-weight: 700;
 	font-size: 1.1rem;
-	color: var(--accent, #6366f1);
+	color: var(--accent-violet);
 }
 
 .piano-card-stack {
