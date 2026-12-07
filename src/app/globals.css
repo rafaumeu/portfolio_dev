@@ -1,3 +1,4 @@
+@import "./../styles/tokens.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -147,6 +148,16 @@ select:focus-visible,
 	.hero-badge-dot {
 		animation: none !important;
 	}
+}
+
+/* Header fixo: âncoras não podem ficar sob o header (RF-05.6 / DS layout) */
+section[id],
+[id="projects"],
+[id="contact"],
+[id="home"],
+[id="about"],
+[id="certifications"] {
+	scroll-margin-top: 80px;
 }
 
 @media (max-width: 768px) {
