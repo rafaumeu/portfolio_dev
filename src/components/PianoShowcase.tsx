@@ -28,19 +28,9 @@ interface LouvorjaPr {
 
 const LOUVORJA_PRS: LouvorjaPr[] = [
 	{
-		title: "Rate limiting: token bucket 5000/min + burst + buckets separados",
-		url: "https://github.com/louvorja/api/pull/27",
-		badge: "🛡️ security",
-	},
-	{
 		title: "OpenAPI 3.0 / Swagger documentation for all endpoints",
-		url: "https://github.com/louvorja/api/pull/25",
+		url: "https://github.com/Piano-Louvor-JA/api/pull/25",
 		badge: "📝 docs",
-	},
-	{
-		title: "Rate limiting por IP + health check endpoint",
-		url: "https://github.com/louvorja/api/pull/13",
-		badge: "🛡️ security",
 	},
 	{
 		title: "LouvorJ.AI chatbot com RAG para sugestões de hinos",
@@ -49,13 +39,18 @@ const LOUVORJA_PRS: LouvorjaPr[] = [
 	},
 	{
 		title: "6 new public endpoints",
-		url: "https://github.com/louvorja/api/pull/28",
+		url: "https://github.com/Piano-Louvor-JA/api/pull/28",
 		badge: "✨ feat",
 	},
 	{
 		title: "fix: StreamedResponse 500 em downloads de arquivos",
-		url: "https://github.com/louvorja/api/pull/26",
+		url: "https://github.com/Piano-Louvor-JA/api/pull/26",
 		badge: "🐛 fix",
+	},
+	{
+		title: "Rate limiting: token bucket 5000/min + burst + buckets separados",
+		url: "https://github.com/Piano-Louvor-JA/api/pull/27",
+		badge: "🛡️ security",
 	},
 ];
 
