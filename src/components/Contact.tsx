@@ -225,7 +225,7 @@ export default function Contact() {
 								}
 								aria-label={link.labelKey}
 							>
-								<link.icon />
+								<link.icon aria-hidden="true" />
 								<span>{link.labelKey}</span>
 							</a>
 						))}

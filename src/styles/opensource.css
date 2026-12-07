@@ -27,8 +27,13 @@
 	border-radius: 999px;
 	font-size: 0.85rem;
 	font-weight: 600;
-	background: var(--accent-soft, rgba(99, 102, 241, 0.12));
-	color: var(--accent, #6366f1);
+	background: rgba(109, 40, 217, 0.1);
+	color: #6D28D9;
+}
+
+[data-theme="dark"] .opensource-count {
+	background: rgba(167, 139, 250, 0.15);
+	color: #C4B5FD;
 }
 
 .opensource-grid {
