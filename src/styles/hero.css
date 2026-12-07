@@ -5,8 +5,8 @@
 	margin: 0 auto;
 	padding: var(--rdz-space-96) var(--rdz-space-24) 0;
 	display: grid;
-	grid-template-columns: 1.5fr 1fr;
-	gap: var(--rdz-space-48);
+	grid-template-columns: 1.9fr 1fr;
+	gap: var(--rdz-space-32);
 	align-items: center;
 }
 
@@ -137,7 +137,8 @@
 @media (max-width: 900px) {
 	.hero {
 		grid-template-columns: 1fr;
-		padding-top: var(--rdz-space-48);
+		/* header fixo 51px + respiro — badge não pode ficar sob o header */
+		padding-top: 88px;
 	}
 
 	/* Mobile: SEM card identity (SPEC §3 mobile) */

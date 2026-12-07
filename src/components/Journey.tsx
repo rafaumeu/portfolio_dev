@@ -13,7 +13,7 @@ export default function Journey() {
 				<h2 className="section-title">{t("journey.title")}</h2>
 				<p className="section-sub">{t("journey.sub")}</p>
 				<div className="journey-actions">
-					<a className="btn btn-primary" href="/sobre">
+					<a className="btn btn-secondary" href="/sobre">
 						{t("journey.ctaExperience")}
 					</a>
 					<a className="btn btn-secondary" href={VIDEO_MAILTO}>

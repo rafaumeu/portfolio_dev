@@ -68,13 +68,29 @@ export default function Nav() {
 		<nav className="nav" ref={navRef}>
 			<div className="nav-inner">
 				<a className="nav-brand" href="#home" onClick={close}>
-					<span className="nav-brand-logo">
-						{t("nav.brand")}
-						<span className="nav-brand-dot">.</span>
-					</span>
-					<span className="nav-brand-name">{t("nav.name")}</span>
-				</a>
-				<div className="nav-actions">
+						<span className="nav-brand-logo">
+							{t("nav.brand")}
+							<span className="nav-brand-dot">.</span>
+						</span>
+						<span className="nav-brand-name">{t("nav.name")}</span>
+					</a>
+					<ul
+						className={`nav-links ${isOpen ? "nav-links--open" : ""}`}
+						id={menuId}
+					>
+						{NAV_KEYS.map((link, index) => (
+							<li key={link.href}>
+								<a
+									href={link.href}
+									onClick={close}
+									style={{ "--index": index } as React.CSSProperties}
+								>
+									{t(link.labelKey)}
+								</a>
+							</li>
+						))}
+					</ul>
+					<div className="nav-actions">
 					<LanguageToggle />
 					<ThemeToggle />
 					<button
@@ -99,24 +115,8 @@ export default function Nav() {
 						<span className={`nav-hamburger-line ${isOpen ? "open" : ""}`} />
 						<span className={`nav-hamburger-line ${isOpen ? "open" : ""}`} />
 					</button>
-				</div>
-				<ul
-					className={`nav-links ${isOpen ? "nav-links--open" : ""}`}
-					id={menuId}
-				>
-					{NAV_KEYS.map((link, index) => (
-						<li key={link.href}>
-							<a
-								href={link.href}
-								onClick={close}
-								style={{ "--index": index } as React.CSSProperties}
-							>
-								{t(link.labelKey)}
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
-		</nav>
-	);
-}
+					</div>
+					</div>
+					</nav>
+					);
+					}

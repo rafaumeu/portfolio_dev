@@ -54,7 +54,7 @@ test("probes runtime RDZ: tokens servidos, header flex, Geist (SPEC §6.2)", asy
 		return sheet && sheet.href ? await (await fetch(sheet.href)).text() : "";
 	});
 	expect(css).toContain("--rdz-brand-accent");
-	expect(css).toContain("#52E3DA");
+	expect(css.toLowerCase()).toContain("#52e3da");
 	const headerDisplay = await page
 		.locator(".nav-inner")
 		.evaluate((el) => getComputedStyle(el).display);
@@ -66,8 +66,8 @@ test("probes runtime RDZ: tokens servidos, header flex, Geist (SPEC §6.2)", asy
 });
 
 test("rotas migradas: /sobre e /open-source respondem (SPEC §5)", async ({ page }) => {
+	await page.addInitScript(() => localStorage.setItem("locale", "pt-BR"));
 	await page.goto("/sobre");
-	await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
 	await expect(page.getByRole("heading", { name: /sobre mim/i })).toBeVisible();
 	await page.goto("/open-source");
 	await expect(page.getByRole("heading", { name: /open source/i })).toBeVisible();

@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "fetchedAt": "2026-12-07T21:09:04Z",
-  "live": false,
+  "fetchedAt": "2026-12-07T21:57:11Z",
+  "live": true,
   "repos": 132,
   "followers": 125,
-  "mergedThirdParty": 590,
-  "mergedTotal": 814,
+  "mergedThirdParty": 591,
+  "mergedTotal": 815,
   "bigTechMerged": 7,
   "bigTechByOrg": {
     "vercel": 2,
