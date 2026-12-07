@@ -1,6 +1,3 @@
-"use client";
-
-import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
 interface MotionWrapperProps {
@@ -9,25 +6,22 @@ interface MotionWrapperProps {
 	className?: string;
 }
 
+/**
+ * Fade-in CSS (LCP mobile): revela o conteúdo no primeiro paint, sem esperar
+ * hidratação do framer-motion — o opacity:0 pré-JS custava ~3.7s de
+ * element render delay no LCP mobile. Respeita prefers-reduced-motion via CSS.
+ */
 export default function MotionWrapper({
 	children,
 	delay = 0,
 	className,
 }: Readonly<MotionWrapperProps>) {
-	const prefersReducedMotion = useReducedMotion();
-
 	return (
-		<motion.div
-			initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 20 }}
-			whileInView={{ opacity: 1, y: 0 }}
-			viewport={{ once: true, margin: "-100px" }}
-			transition={{
-				duration: prefersReducedMotion ? 0 : 0.5,
-				delay: prefersReducedMotion ? 0 : delay,
-			}}
-			className={className}
+		<div
+			className={`motion-fade${className ? ` ${className}` : ""}`}
+			style={delay ? { animationDelay: `${delay}s` } : undefined}
 		>
 			{children}
-		</motion.div>
+		</div>
 	);
 }

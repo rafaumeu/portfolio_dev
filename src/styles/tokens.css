@@ -49,3 +49,24 @@
 	--accent-violet: #7C3AED;
 	--accent-ink: #ffffff;
 }
+
+/* Fade-in revelado no primeiro paint — sem dependência de JS (LCP mobile).
+   Duração 0.5s igual ao framer-motion anterior. */
+@keyframes motion-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+.motion-fade {
+	animation: motion-fade-up 0.5s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+	.motion-fade {
+		animation: none;
+	}
+}
