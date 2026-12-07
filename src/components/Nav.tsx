@@ -7,11 +7,9 @@ import ThemeToggle from "./ThemeToggle";
 import "@/styles/nav.css";
 
 const NAV_KEYS = [
-	{ labelKey: "nav.home", href: "#home" },
 	{ labelKey: "nav.projects", href: "#projects" },
-	{ labelKey: "nav.about", href: "#about" },
-	{ labelKey: "nav.contact", href: "#contact" },
-	{ labelKey: "nav.blog", href: "/blog" },
+	{ labelKey: "nav.experience", href: "/sobre" },
+	{ labelKey: "nav.services", href: "#competencias" },
 ];
 
 export default function Nav() {
@@ -62,13 +60,33 @@ export default function Nav() {
 		};
 	}, [isOpen, close]);
 
+	const scrollTo = (id: string) => {
+		document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+	};
+
 	return (
 		<nav className="nav" ref={navRef}>
 			<div className="nav-inner">
-				<span className="nav-logo">Rafael Dias Zendron</span>
+				<a className="nav-brand" href="#home" onClick={close}>
+					<span className="nav-brand-logo">
+						{t("nav.brand")}
+						<span className="nav-brand-dot">.</span>
+					</span>
+					<span className="nav-brand-name">{t("nav.name")}</span>
+				</a>
 				<div className="nav-actions">
-					<ThemeToggle />
 					<LanguageToggle />
+					<ThemeToggle />
+					<button
+						className="nav-contact btn btn-secondary"
+						onClick={() => {
+							close();
+							scrollTo("contact");
+						}}
+						type="button"
+					>
+						{t("nav.contact")}
+					</button>
 					<button
 						className="nav-hamburger"
 						onClick={() => setIsOpen((prev) => !prev)}
@@ -90,7 +108,6 @@ export default function Nav() {
 						<li key={link.href}>
 							<a
 								href={link.href}
-								aria-current={link.href === "#home" ? "page" : undefined}
 								onClick={close}
 								style={{ "--index": index } as React.CSSProperties}
 							>
