@@ -33,6 +33,28 @@ const SOCIAL_LINKS = [
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+const CONTACT_EMAIL = "rafael.zendron22@gmail.com";
+
+export interface ContactFormData {
+	name: string;
+	email: string;
+	message: string;
+}
+
+/**
+ * F-T8 (SPEC RF-07): formulário honesto.
+ * - Com credencial Web3Forms → action real da API.
+ * - Sem credencial → mailto: com subject/body (nunca success fake).
+ */
+export function buildContactAction(data: ContactFormData, web3formsKey: string): string {
+	if (web3formsKey) {
+		return "https://api.web3forms.com/submit";
+	}
+	const subject = encodeURIComponent(`Contato via portfólio — ${data.name}`);
+	const body = encodeURIComponent(`${data.message}\n\n— ${data.name} (${data.email})`);
+	return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+}
+
 export default function Contact() {
 	const [submitted, setSubmitted] = useState(false);
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -122,6 +144,16 @@ export default function Contact() {
 		trackEvent("contact_form_submitted", {
 			source: "contact_page",
 		});
+
+		const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "";
+
+		// Fallback honesto (F-T8): sem credencial Web3Forms → mailto real,
+		// sem mensagem de sucesso falsa.
+		if (!web3formsKey) {
+			window.location.href = buildContactAction({ name, email, message }, "");
+			setIsSubmitting(false);
+			return;
+		}
 
 		try {
 			const response = await fetch("https://api.web3forms.com/submit", {
