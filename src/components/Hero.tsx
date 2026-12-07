@@ -2,19 +2,15 @@
 
 import Image from "next/image";
 import { useTranslation } from "@/i18n";
-import { useGithubStats, formatPlus } from "@/hooks/useGithubStats";
+import { heroStats } from "@/lib/metrics";
 import "@/styles/hero.css";
 
 export default function Hero() {
-	const { t } = useTranslation();
-	const stats = useGithubStats();
+	const { t, locale } = useTranslation();
 
-	const STATS = [
-		{ key: "mergedThirdParty", value: formatPlus(stats.mergedTotal), icon: "🔀" },
-		{ key: "tests", value: "2.700+", icon: "✅" },
-		{ key: "production", value: "🚀", icon: "" },
-		{ key: "platforms", value: "🖥️", icon: "" },
-	];
+	// Métricas honestas — fonte única src/lib/metrics.ts (SPEC RF-02),
+	// formatadas por locale via Intl.NumberFormat.
+	const STATS = heroStats(locale);
 
 	return (
 		<section className="hero" id="home">

@@ -9,7 +9,7 @@
   },
   "hero": {
     "badge": "Open to Work",
-    "headline": "Full Stack Developer • Clean Architecture & DDD",
+    "headline": "Full Stack Developer • Software Quality • AI & Automation",
     "subtitle": "Clean code, thorough tests, well-defined architecture. Turning complex requirements into production-grade software.",
     "ctaProjects": "View Projects",
     "ctaBlog": "Read Blog",
@@ -19,10 +19,13 @@
       "mergedThirdParty": "PRs merged in public projects",
       "repos": "Public Repos",
       "bigTech": "PRs in Big Techs (Vercel, Redux, Dokploy, Mattermost)",
-      "experience": "Yrs Exp.",
+      "experience": "Years of experience",
       "tests": "Automated tests in products and projects",
       "production": "Production code with real users",
-      "platforms": "Web · Desktop · Mobile · Smart TV"
+      "platforms": "Web · Desktop · Mobile · Smart TV",
+      "prsAuthored": "Authored PRs on GitHub",
+      "orgRepos": "Public repos in the PIANO org",
+      "appLanguages": "Languages in the PIANO app"
     },
     "ctaCV": "Download CV"
   },
@@ -32,6 +35,22 @@
     "liveDemo": "Live Demo",
     "source": "Source",
     "items": {
+      "pianoLouvorja": {
+        "name": "AY Worship Piano",
+        "description": "Multi-platform worship platform: Electron desktop, PWA web, Flutter mobile and its own Hono API. 12 languages, distributed via MS Store, Snap, Flathub and TestFlight, CI on GitHub Actions."
+      },
+      "hiremeAgent": {
+        "name": "HireMe Agent",
+        "description": "AI-powered job search engine with resume analysis, automated sending via IMAP + Nodemailer, CLI with WebSocket. Hermes Agent (NousResearch) contributor."
+      },
+      "agenva": {
+        "name": "AGENVA — Scheduling",
+        "description": "Service scheduling and shift system: Hono API, PostgreSQL, Asaas billing and Flutter app. Case study — code in a private repository."
+      },
+      "forum": {
+        "name": "Forum DDD",
+        "description": "Full-stack forum built with Domain-Driven Design and Clean Architecture from scratch. Fastify + Prisma + unit and integration tests + turborepo monorepo."
+      },
       "tesourosPortal": {
         "name": "Tesouros Portal",
         "description": "Adventure Club of Jaú managed everything on paper. Offline-first PWA with gamification (XP, levels), Supabase + PostgreSQL. RBAC, Playwright tests, LGPD compliance."
@@ -43,58 +62,6 @@
       "ignitecall": {
         "name": "IgniteCall",
         "description": "Scheduling app with Google Calendar OAuth, custom Design System, automated CI/CD. Prisma ORM + Vercel deploys."
-      },
-      "devStore": {
-        "name": "DevStore",
-        "description": "SSR e-commerce with Stripe payments, smart caching, responsive design. SSR with ISR + 40% load time reduction."
-      },
-      "forum": {
-        "name": "Forum DDD",
-        "description": "Full-stack forum built with Domain-Driven Design and Clean Architecture from scratch. Fastify + Prisma + unit and integration tests + turborepo monorepo."
-      },
-      "hiremeAgent": {
-        "name": "HireMe Agent",
-        "description": "AI-powered job search engine with resume analysis, automated sending via IMAP + Nodemailer, CLI with WebSocket. Hermes Agent (NousResearch) contributor."
-      },
-      "testQubit": {
-        "name": "TestQubit",
-        "description": "AI-powered test generation CLI with multi-language adapters (TypeScript, Python, Java, C#, Ruby, Rust, Go). SaaS landing page with Stripe pricing, MCP server, and CI/CD integration."
-      },
-      "hermesAgent": {
-        "name": "Hermes Agent",
-        "description": "Active contributor to NousResearch Hermes Agent: submitted PRs for the skills system (25+ bundled skills), delegate_tool with model/provider override, quota/rate-limit status bar, builtin tools and software-engineering excellence skills."
-      },
-      "pianoLouvorja": {
-        "name": "Piano LouvorJA",
-        "description": "71 merged PRs in the pianolouvorja org: cross-platform Electron desktop app (multi-screen, WebSocket/mDNS/Cast), Web PWA (live at app.pianolouvorja.com.br), native Android/iOS APK and the pianolouvorja.com.br site. Security hardening, multi-platform CI/CD releases, and bootstrap of Palco Receiver — smart TV integration (private org repo)."
-      },
-      "louvorja": {
-        "name": "LouvorJA",
-        "description": "34 merged PRs in the LouvorJA ecosystem (louvorja org: API, App and Desktop). Developing the hymns API with multi-language catalog (PT/EN/ES), full audio via json_db + sda-hymnal + MIDI, plus contributions to the App and Desktop."
-      },
-      "openHive": {
-        "name": "OpenHive",
-        "description": "4 merged PRs in OpenHive AI: multi-platform publishing UI, social account CRUD, OAuth flows, and MCP tool integrations."
-      },
-      "rocketseatForumHelper": {
-        "name": "Rocketseat Forum Helper",
-        "description": "Chrome Extension MV3 helping Rocketseat students with intelligent forum responses. Published on Chrome Web Store, TypeScript, CI/CD, E2E with Playwright."
-      },
-      "jornadaDeserto": {
-        "name": "Journey Through the Desert",
-        "description": "3D biblical board game with Three.js/R3F. Interactive dice, 56 thematic cards, day/night cycle, milestones, gamepad support, and AI bots. Next.js 16, 565 tests, static build."
-      },
-      "louvorjaMobile": {
-        "name": "PIANO LouvorJA Mobile",
-        "description": "Flutter mobile app for PIANO LouvorJA (~83% of commits): hymns and Bible with real offline catalog, instant global search, persisted download queue with circuit breaker, PT/EN/ES i18n, WCAG AA and Play Store/iOS artifacts in CI."
-      },
-      "omniroute": {
-        "name": "OmniRoute",
-        "description": "18 merged PRs to OmniRoute: OpenAI-compatible LLM proxy with multi-provider routing, model fallback and performance optimizations."
-      },
-      "agenva": {
-        "name": "AGENVA — Scheduling",
-        "description": "Scheduling system for salons and barbershops (Kidev-Tec). F0–F5 shipped via merged PRs: Asaas checkout, WhatsApp confirmation, public slug link, reminders, blocks, waitlist and billing."
       }
     },
     "badges": {
