@@ -5,13 +5,17 @@
     "projects": "Projetos",
     "about": "Sobre",
     "contact": "Contato",
-    "blog": "Blog"
+    "blog": "Blog",
+    "brand": "RDZ",
+    "name": "Rafael Zendron",
+    "experience": "Experiência",
+    "services": "Serviços"
   },
   "hero": {
-    "badge": "Disponível para Trabalho",
-    "headline": "Dev Full Stack • Qualidade de Software • IA & Automação",
+    "badge": "Disponível para oportunidades",
+    "headline": "Software que resolve.\nQualidade que permanece.",
     "subtitle": "Código limpo, testes rigorosos, arquitetura bem definida. Transformo requisitos complexos em software de produção.",
-    "ctaProjects": "Ver Projetos",
+    "ctaProjects": "Conheça meus projetos",
     "ctaBlog": "Ler Blog",
     "ctaFiverr": "Contratar no Fiverr",
     "ctaContact": "Contato",
@@ -27,7 +31,21 @@
       "orgRepos": "Repos públicos na org PIANO",
       "appLanguages": "Idiomas no app PIANO"
     },
-    "ctaCV": "Baixar CV"
+    "ctaCV": "Baixar currículo",
+    "identity": "Rafael Dias Zendron · Desenvolvedor Full Stack",
+    "paragraph": "Construo aplicações reais com TypeScript, React e Node.js, integrando testes automatizados, CI/CD e inteligência artificial.",
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "video": "Vídeo de apresentação"
+    },
+    "card": {
+      "brand": "RDZ",
+      "name": "RAFAEL DIAS ZENDRON",
+      "tagline": "Software com propósito.",
+      "location": "Jaú · SP · Brasil",
+      "remote": "Disponível para trabalho remoto"
+    }
   },
   "projects": {
     "title": "Projetos em Destaque",
@@ -117,9 +135,9 @@
     "consentLink": "Política de Privacidade"
   },
   "footer": {
-    "copyright": "© {{year}} Rafael Dias Zendron. Todos os direitos reservados.",
+    "copyright": "© Rafael Dias Zendron",
     "builtWith": "Feito com Next.js • Aberto a Oportunidades",
-    "privacy": "Política de Privacidade",
+    "privacy": "Privacidade",
     "terms": "Termos de Uso"
   },
   "theme": {
@@ -236,5 +254,82 @@
   "louvorja": {
     "title": "LouvorJA — API legada (contribuições)",
     "subtitle": "Contribuições na API original do LouvorJA (org de terceiros): segurança, documentação OpenAPI e chatbot com RAG. Cada card abre a PR original."
+  },
+  "works": {
+    "eyebrow": "Trabalhos selecionados",
+    "title": "Projetos que demonstram impacto.",
+    "sub": "Conheça o problema, minha contribuição e as evidências de cada projeto.",
+    "items": {
+      "piano": {
+        "kicker": "01 / PRODUTO OPEN SOURCE",
+        "panel": "Piano Louvor JA",
+        "stack": "Web · iOS · Android · Desktop",
+        "title": "Piano Louvor JA",
+        "description": "Ecossistema multiplataforma de apoio a cultos. Desenvolvimento, qualidade, internacionalização e infraestrutura.",
+        "link": "Explorar produto"
+      },
+      "agenva": {
+        "kicker": "02 / COLABORAÇÃO",
+        "panel": "AGENVA",
+        "stack": "Vue · Flutter · Node.js",
+        "title": "AGENVA / MySchedule",
+        "description": "Contribuições em aplicações colaborativas, APIs, testes automatizados e pipelines de entrega.",
+        "link": "Ver contribuição"
+      },
+      "hireme": {
+        "kicker": "03 / AUTOMAÇÃO",
+        "panel": "HireMe Agent",
+        "stack": "IA · Automação · Career Context",
+        "title": "HireMe Agent",
+        "description": "Organização da busca de emprego, contexto profissional verificável e fluxos de automação.",
+        "link": "Conhecer projeto"
+      },
+      "careerContext": {
+        "kicker": "04 / INTEGRAÇÃO",
+        "panel": "Career Context",
+        "stack": "MCP · Evidências · Contexto",
+        "title": "Career Context MCP",
+        "description": "Integração de contexto profissional estruturado para apoiar agentes de IA e candidaturas personalizadas.",
+        "link": "Ver arquitetura"
+      }
+    }
+  },
+  "skills": {
+    "eyebrow": "Competências",
+    "title": "Da interface à infraestrutura.",
+    "sub": "Engenharia de software orientada a produto, qualidade e aprendizado contínuo.",
+    "stackLabel": "Stack",
+    "qualityLabel": "Qualidade",
+    "stack": [
+      "TypeScript",
+      "React / Next.js",
+      "Node.js",
+      "PostgreSQL",
+      "Vue / Nuxt",
+      "Flutter"
+    ],
+    "quality": [
+      "Playwright",
+      "Docker",
+      "GitHub Actions",
+      "CI/CD",
+      "MCP",
+      "Automação com IA"
+    ],
+    "aiAutomation": "Automação com IA"
+  },
+  "journey": {
+    "eyebrow": "Trajetória",
+    "title": "Aprendizado aplicado a produtos reais.",
+    "sub": "ADS em andamento · Rocketseat · Contribuições open source · Projetos colaborativos",
+    "ctaExperience": "Ver experiência e certificados",
+    "ctaVideo": "Assistir à apresentação"
+  },
+  "cta": {
+    "eyebrow": "Vamos conversar",
+    "title": "Seu próximo projeto merece cuidado.",
+    "text": "Aberto a oportunidades remotas CLT, PJ e projetos freelance.",
+    "contact": "Entrar em contato",
+    "linkedin": "Ver LinkedIn"
   }
 }

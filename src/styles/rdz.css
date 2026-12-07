@@ -298,3 +298,36 @@ a.btn {
 		width: 100%;
 	}
 }
+
+/* ---------- Footer (1 linha) ---------- */
+.rdz-footer {
+	border-top: 1px solid var(--rdz-border-subtle);
+	padding-top: var(--rdz-space-24);
+	padding-bottom: var(--rdz-space-24);
+	margin-top: var(--rdz-space-96);
+}
+
+.rdz-footer-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rdz-space-12);
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--rdz-text-secondary);
+}
+
+.rdz-footer-links {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rdz-space-8);
+}
+
+.rdz-footer-links a {
+	color: var(--rdz-text-secondary);
+}
+.rdz-footer-links a:hover {
+	color: var(--rdz-brand-accent);
+}
