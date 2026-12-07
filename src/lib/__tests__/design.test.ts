@@ -28,17 +28,23 @@ describe("design tokens (F-T2)", () => {
 	});
 
 	it("dark: bg-base azul-marinho profundo (#0B1220 range) e acentos ciano/violeta", () => {
-		expect(tokens).toMatch(/\[data-theme="dark"\][\s\S]*?--bg-base:\s*#0B1220/);
-		expect(tokens).toMatch(/--accent-cyan:\s*#22D3EE/);
-		expect(tokens).toMatch(/--accent-violet:\s*#8B5CF6/);
+		expect(tokens).toMatch(/\[data-theme="dark"\][\s\S]*?--bg-base:\s*#0B1220/i);
+		// Valores EFETIVOS pós-QA (globals.css vencia o import pré-F1) — F1.
+		expect(tokens).toMatch(/--accent-cyan:\s*#06b6d4/i);
+		expect(tokens).toMatch(/--accent-violet:\s*#8B5CF6/i);
 	});
 
 	it("light: accent-cyan #0891B2 (AA sobre fundo claro)", () => {
-		expect(tokens).toMatch(/\[data-theme="light"\][\s\S]*?--accent-cyan:\s*#0891B2/);
+		expect(tokens).toMatch(/\[data-theme="light"\][\s\S]*?--accent-cyan:\s*#0891b2/i);
 	});
 
 	it("globals.css importa tokens.css", () => {
 		expect(readFileSync(globalsPath, "utf8")).toContain("tokens.css");
+	});
+
+	it("F1: globals.css NÃO define variáveis de tema duplicadas (tokens.css é a única fonte)", () => {
+		const globals = readFileSync(globalsPath, "utf8");
+		expect(globals).not.toMatch(/--(bg-base|text-primary|border-subtle|accent-(cyan|violet|purple))\s*:/);
 	});
 });
 

@@ -1,6 +1,8 @@
 "use client";
 
 import { useTranslation } from "@/i18n";
+import { PRS_AUTHORED } from "@/lib/metrics";
+import { formatNumber } from "@/lib/format";
 import "@/styles/about.css";
 
 type SkillGroup = { key: string; skills: string[] };
@@ -29,12 +31,14 @@ const SKILL_GROUPS: SkillGroup[] = [
 ];
 
 export default function About() {
-	const { t } = useTranslation();
+	const { t, locale } = useTranslation();
 
 	return (
 		<section className="about-section" id="about">
 			<h2>{t("about.title")}</h2>
-			<p className="about-bio">{t("about.bio")}</p>
+			<p className="about-bio">
+				{t("about.bio", { prsAuthored: formatNumber(locale, PRS_AUTHORED) })}
+			</p>
 			<h3>{t("about.techStack")}</h3>
 			<div className="about-skill-groups">
 				{SKILL_GROUPS.map((group) => (

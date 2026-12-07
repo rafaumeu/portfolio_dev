@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { PROJECTS } from "@/components/Projects";
+import { CONTRIBUTIONS } from "@/components/OpenSource";
 
 const PUBLIC_GITHUB_OK = [
 	"https://github.com/Piano-Louvor-JA/app",
@@ -17,6 +18,11 @@ const FORBIDDEN_PREFIXES = [
 	"github.com/rafaumeu/estacio-prep",
 	"github.com/kidev-tec/", // AGENVA — privado
 ];
+
+const LOCALES = ["pt-BR", "en-US", "es-ES"];
+const localesDir = path.resolve(__dirname, "../../i18n/locales");
+const readLocale = (l: string) =>
+	JSON.parse(fs.readFileSync(path.join(localesDir, `${l}.json`), "utf8"));
 
 describe("Projects: lista RF-03 (links e privacidade)", () => {
 	it("contém os 4 projetos em destaque do SPEC", () => {
@@ -80,14 +86,44 @@ describe("Projects: lista RF-03 (links e privacidade)", () => {
 		expect(estacio?.demo).toBeTruthy();
 	});
 
-	it("sem menção a Rafael como autor do Hermes Agent", () => {
-		const localesDir = path.resolve(__dirname, "../../i18n/locales");
-		const files = ["pt-BR", "en-US", "es-ES"].map((l) =>
+	it("sem menção a Hermes Agent em nenhum locale ou componente (F3, RF-10)", () => {
+		const files = LOCALES.map((l) =>
 			fs.readFileSync(path.join(localesDir, `${l}.json`), "utf8"),
 		);
 		const projectsTs = fs.readFileSync(path.resolve(__dirname, "../Projects.tsx"), "utf8");
+		// Regex cobre "Hermes Agent" (com espaço) e "hermesAgent" — F3.
 		for (const content of [...files, projectsTs]) {
-			expect(content).not.toMatch(/hermesAgent/i);
+			expect(content).not.toMatch(/hermes\s*agent/i);
 		}
+	});
+});
+
+describe("Portfolio: honestidade e consistência (F2/F4/F5)", () => {
+	it("F2: PianoShowcase usa o nome do produto por idioma (sem nome fixo)", () => {
+		const showcase = fs.readFileSync(
+			path.resolve(__dirname, "../PianoShowcase.tsx"),
+			"utf8",
+		);
+		expect(showcase).not.toMatch(/PIANO\s+LouvorJA/);
+		expect(showcase).toContain("projects.items.pianoLouvorja.name");
+		expect(readLocale("pt-BR").projects.items.pianoLouvorja.name).toBe("Piano Louvor JA");
+		expect(readLocale("en-US").projects.items.pianoLouvorja.name).toBe("AY Worship Piano");
+		expect(readLocale("es-ES").projects.items.pianoLouvorja.name).toBe("Piano Loor JA");
+	});
+
+	it("F4: bio usa {{prsAuthored}} e não tem métricas divergentes antigas", () => {
+		for (const l of LOCALES) {
+			const bio = readLocale(l).about.bio as string;
+			expect(bio, `${l} bio deve interpolar {{prsAuthored}}`).toContain("{{prsAuthored}}");
+			expect(bio, `${l} bio ainda cita 565`).not.toMatch(/565\+/);
+			expect(bio, `${l} bio ainda cita 340`).not.toMatch(/340\+/);
+		}
+	});
+
+	it("F5: número exibido (bigTechMerged) = nº de entradas verificadas da lista", () => {
+		const snapshot = JSON.parse(
+			fs.readFileSync(path.resolve(__dirname, "../../data/github-stats.json"), "utf8"),
+		);
+		expect(snapshot.bigTechMerged).toBe(CONTRIBUTIONS.length);
 	});
 });

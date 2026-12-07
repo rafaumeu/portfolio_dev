@@ -41,7 +41,7 @@
       },
       "hiremeAgent": {
         "name": "HireMe Agent",
-        "description": "AI-powered job search engine com análise de currículos, envio automatizado via IMAP + Nodemailer, CLI com WebSocket. Contribuidor do Hermes Agent (NousResearch)."
+        "description": "Motor de busca de vagas com IA: 22+ scrapers de ATS (500+ execuções/dia, 99,2% de sucesso), análise de currículos, envio IMAP + Nodemailer com HMAC e CLI WebSocket — em Oracle Cloud ARM64."
       },
       "agenva": {
         "name": "AGENVA — Agendamento",
@@ -81,7 +81,7 @@
   },
   "about": {
     "title": "Sobre Mim",
-    "bio": "Sou de Jaú, SP. Comecei a programar em 2024 e já superei 565+ PRs merged, sendo 340+ em projetos de terceiros (Vercel, Redux, Dokploy, Mattermost). Como Tech Lead no PIANO LouvorJA, lidero site, API e qualidade de uma suíte em produção (web, desktop, mobile e Smart TV) com ~1.440 commits.\n\nO que me diferencia: não faço só cursos — coloco código em produção. Meus projetos têm CI/CD, 2.700+ testes automatizados e documentação.\n\nStack principal: TypeScript, React, Next.js, Node.js, Fastify.\nFoco: Clean Architecture, DDD, testes rigorosos.",
+    "bio": "Sou de Jaú, SP. Comecei a programar em 2024 e já criei {{prsAuthored}} pull requests no GitHub, entre projetos próprios e de terceiros (Vercel, Redux, Dokploy, Mattermost). Como Tech Lead no Piano Louvor JA, lidero site, API e qualidade de uma suíte em produção (web, desktop, mobile e Smart TV).\n\nO que me diferencia: não faço só cursos — coloco código em produção. Meus projetos têm CI/CD, 2.700+ testes automatizados e documentação.\n\nStack principal: TypeScript, React, Next.js, Node.js, Fastify.\nFoco: Clean Architecture, DDD, testes rigorosos.",
     "techStack": "Tecnologias",
     "skillGroups": {
       "principal": "Principal",
@@ -217,8 +217,8 @@
     "viewPr": "Ver Pull Request"
   },
   "piano": {
-    "title": "PIANO LouvorJA — Produto em Produção",
-    "subtitle": "Co-criador do PIANO LouvorJA: ecossistema de apoio a cultos da Igreja Adventista (liturgia, hinos, bíblia, projeção multi-tela). Sistema vivo, com usuários reais nos cultos de fim de semana.",
+    "titleSuffix": "Produto em Produção",
+    "subtitle": "Co-criador do Piano Louvor JA: ecossistema de apoio a cultos da Igreja Adventista (liturgia, hinos, bíblia, projeção multi-tela). Sistema vivo, com usuários reais nos cultos de fim de semana.",
     "badgeProduction": "em produção",
     "badgeReleases": "releases publicadas",
     "badgePlatforms": "plataformas (desktop, web, mobile, TV)",

@@ -17,7 +17,14 @@ interface Contribution {
  * Count lives in the build-time snapshot (scripts/fetch-github-stats.py);
  * links are curated — every entry is a real, public, merged PR.
  */
-const CONTRIBUTIONS: Contribution[] = [
+export const CONTRIBUTIONS: Contribution[] = [
+	{
+		org: "Mattermost",
+		repo: "docs",
+		title: "fix: add :orphan: and :nosearch: to included-only RST files",
+		url: "https://github.com/mattermost/docs/pull/9048",
+		type: "fix",
+	},
 	{
 		org: "Vercel",
 		repo: "satori",

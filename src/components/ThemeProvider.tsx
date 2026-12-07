@@ -3,6 +3,7 @@
 import {
 	createContext,
 	type ReactNode,
+	useCallback,
 	useContext,
 	useEffect,
 	useMemo,
@@ -44,9 +45,9 @@ export default function ThemeProvider({
 		localStorage.setItem("theme", theme);
 	}, [theme]);
 
-	const toggleTheme = () => {
+	const toggleTheme = useCallback(() => {
 		setTheme((prev) => (prev === "dark" ? "light" : "dark"));
-	};
+	}, []);
 
 	const contextValue = useMemo(
 		() => ({ theme, toggleTheme }),

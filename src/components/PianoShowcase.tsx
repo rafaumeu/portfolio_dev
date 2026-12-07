@@ -61,7 +61,9 @@ export default function PianoShowcase() {
 		<section className="piano-section" id="piano">
 			{/* Bloco 1 — flagship */}
 			<div className="piano-header">
-				<h2>{t("piano.title")}</h2>
+				<h2>
+					{t("projects.items.pianoLouvorja.name")} — {t("piano.titleSuffix")}
+				</h2>
 				<p className="piano-subtitle">{t("piano.subtitle")}</p>
 				<div className="piano-badges">
 					<span className="piano-badge">🚀 {t("piano.badgeProduction")}</span>

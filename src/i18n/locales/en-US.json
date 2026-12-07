@@ -41,7 +41,7 @@
       },
       "hiremeAgent": {
         "name": "HireMe Agent",
-        "description": "AI-powered job search engine with resume analysis, automated sending via IMAP + Nodemailer, CLI with WebSocket. Hermes Agent (NousResearch) contributor."
+        "description": "AI-powered job search engine: 22+ ATS scrapers (500+ runs/day, 99.2% success), resume analysis, IMAP + Nodemailer sending with HMAC, and a WebSocket CLI — on Oracle Cloud ARM64."
       },
       "agenva": {
         "name": "AGENVA — Scheduling",
@@ -81,7 +81,7 @@
   },
   "about": {
     "title": "About Me",
-    "bio": "I'm from Jaú, Brazil. I started programming in 2024 and have already landed 565+ merged PRs, 340+ of them in third-party projects (Vercel, Redux, Dokploy, Mattermost). As Tech Lead at PIANO LouvorJA, I lead the website, API and quality of a production suite (web, desktop, mobile and Smart TV) with ~1,440 commits.\n\nWhat sets me apart: I don't just take courses — I ship code to production. My projects have CI/CD, 2,700+ automated tests and real documentation.\n\nCore stack: TypeScript, React, Next.js, Node.js, Fastify.\nFocus: Clean Architecture, DDD, rigorous testing.",
+    "bio": "I'm from Jaú, Brazil. I started programming in 2024 and have already authored {{prsAuthored}} pull requests on GitHub, across my own and third-party projects (Vercel, Redux, Dokploy, Mattermost). As Tech Lead at AY Worship Piano, I lead the website, API and quality of a production suite (web, desktop, mobile and Smart TV).\n\nWhat sets me apart: I don't just take courses — I ship code to production. My projects have CI/CD, 2,700+ automated tests and real documentation.\n\nCore stack: TypeScript, React, Next.js, Node.js, Fastify.\nFocus: Clean Architecture, DDD, rigorous testing.",
     "techStack": "Tech Stack",
     "skillGroups": {
       "principal": "Core",
@@ -217,8 +217,8 @@
     "viewPr": "View Pull Request"
   },
   "piano": {
-    "title": "PIANO LouvorJA — Product in Production",
-    "subtitle": "Co-creator of PIANO LouvorJA: a worship support ecosystem for the Seventh-day Adventist Church (liturgy, hymns, Bible, multi-screen projection). A living system with real users every weekend.",
+    "titleSuffix": "Product in Production",
+    "subtitle": "Co-creator of AY Worship Piano: a worship support ecosystem for the Seventh-day Adventist Church (liturgy, hymns, Bible, multi-screen projection). A living system with real users every weekend.",
     "badgeProduction": "in production",
     "badgeReleases": "releases published",
     "badgePlatforms": "platforms (desktop, web, mobile, TV)",
