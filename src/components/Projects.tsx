@@ -5,7 +5,7 @@ import { useTranslation } from "@/i18n";
 import { useState } from "react";
 import "@/styles/projects.css";
 
-interface Project {
+export interface Project {
 	key: string;
 	tags: string[];
 	github?: string;
@@ -14,45 +14,39 @@ interface Project {
 	badges?: string[];
 }
 
-const PROJECTS: Project[] = [
-	// --- Experiência & Contribuições em produtos (primeiro: produção > colaboração > próprio) ---
+/**
+ * Projetos — SPEC RF-03 (onda 1: produtos reais > projetos de curso).
+ * Links PÚBLICOS verificados (auditoria curl 2026-12-06, HTTP 200).
+ * Repos privados (Estacio Prep, Tesouros, AGENVA) NUNCA são linkados.
+ */
+export const PROJECTS: Project[] = [
+	// --- Destaques (RF-03) ---
 	{
 		key: "pianoLouvorja",
-		tags: ["TypeScript", "Electron", "PWA", "Android/iOS", "Smart TV"],
+		tags: ["TypeScript", "Electron", "PWA", "Flutter", "CI/CD"],
 		github: "https://github.com/Piano-Louvor-JA/app",
 		demo: "https://pianolouvorja.com.br/",
 		image: "/images/piano-louvorja-hero.webp",
-		badges: ["pianoCommits", "pianoRepos", "pianoProd"],
+	},
+	{
+		key: "hiremeAgent",
+		tags: ["Next.js", "AI", "Scraping", "HMAC", "Oracle ARM64"],
+		demo: "https://hireme-agent.vercel.app/",
+		image: "/images/hireme-agent.webp",
 	},
 	{
 		key: "agenva",
-		tags: ["Hono", "Drizzle", "PostgreSQL", "Redis", "Asaas", "WhatsApp", "Flutter"],
-		github: "https://github.com/kidev-tec/api-myschedule",
+		tags: ["Hono", "PostgreSQL", "Asaas", "Flutter"],
 		image: "/images/agenva.svg",
-		badges: ["agenvaPhases", "agenvaBilling"],
 	},
 	{
-		key: "hermesAgent",
-		tags: ["TypeScript", "AI Agent", "MCP", "Skills System"],
-		github: "https://github.com/nousresearch/hermes-agent",
-		image: "/images/hermes-agent.webp",
+		key: "forum",
+		tags: ["DDD", "Fastify", "Prisma", "Next.js"],
+		github: "https://github.com/rafaumeu/forum",
+		demo: "https://web-ten-ashen-76.vercel.app/",
+		image: "/images/forum-v2.webp",
 	},
-	{
-		key: "omniroute",
-		tags: ["TypeScript", "LLM Proxy", "AI Router", "OpenAI-compatible"],
-		github: "https://github.com/diegosouzapw/OmniRoute",
-		image: "/images/omniroute.webp",
-		badges: ["18 PRs merged"],
-	},
-	{
-		key: "louvorja",
-		tags: ["TypeScript", "API", "Rate Limiting", "OpenAPI"],
-		github: "https://github.com/louvorja/api",
-		image: "/images/louvorja-api.webp",
-		badges: ["7 PRs merged"],
-	},
-
-	// --- Projetos próprios ---
+	// --- Secundários ---
 	{
 		key: "tesourosPortal",
 		tags: ["React", "PWA", "PostgreSQL", "Gamification"],
@@ -61,15 +55,16 @@ const PROJECTS: Project[] = [
 	},
 	{
 		key: "estacioPrep",
-		tags: ["Next.js", "Supabase", "TypeScript", "Gamification"],
+		tags: ["Next.js", "Supabase", "TypeScript"],
 		demo: "https://estacio-prep.vercel.app/",
 		image: "/images/estacio-prep.webp",
 	},
 	{
-		key: "hiremeAgent",
-		tags: ["Next.js 16", "AI", "CLI", "IMAP", "WebSocket"],
-		demo: "https://hireme-agent.vercel.app/",
-		image: "/images/hireme-agent.webp",
+		key: "ignitecall",
+		tags: ["React", "Node.js", "WebRTC"],
+		github: "https://github.com/rafaumeu/ignitecall-app",
+		demo: "https://ignitecall-app.vercel.app/",
+		image: "/images/ignitecall.webp",
 	},
 ];
 
@@ -100,39 +95,24 @@ export default function Projects() {
 						<article key={project.key} className="project-card">
 							<div className="project-card-image">
 								<Image
-											src={project.image}
-											alt={altText}
-											width={400}
-											height={225}
-											className="project-screenshot"
-											loading="lazy"
-											{...(!project.image.endsWith(".svg") && {
-												placeholder: "blur" as const,
-												blurDataURL:
-													"data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAQAcJaQAA3AA/v3AgAA=",
-											})}
-										/>
+									src={project.image}
+									alt={altText}
+									width={400}
+									height={225}
+									className="project-screenshot"
+									loading="lazy"
+									{...(!project.image.endsWith(".svg") && {
+										placeholder: "blur" as const,
+										blurDataURL:
+											"data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoBAAEAAQAcJaQAA3AA/v3AgAA=",
+									})}
+								/>
 							</div>
 							<div className="project-card-body">
 								<h3>{nameText}</h3>
-									{project.badges && project.badges.length > 0 && (
-										<div className="project-badges">
-											{project.badges.map((badge) => {
-												const localized = t(`projects.badges.${badge}`);
-												const label = localized.startsWith("projects.badges.")
-													? badge
-													: localized;
-												return (
-													<span key={badge} className="project-badge">
-														{label}
-													</span>
-												);
-											})}
-										</div>
-									)}
-									<p>{t(`projects.items.${project.key}.description`)}</p>
+								<p>{t(`projects.items.${project.key}.description`)}</p>
 								<div className="project-tags">
-									{project.tags.map((tag) => (
+									{project.tags.slice(0, 4).map((tag) => (
 										<span key={tag} className="project-tag">
 											{tag}
 										</span>
