@@ -1,16 +1,16 @@
 {
   "version": 1,
-  "fetchedAt": "2026-10-09T03:05:30Z",
-  "live": false,
-  "repos": 128,
-  "followers": 129,
-  "mergedThirdParty": 344,
-  "mergedTotal": 565,
-  "bigTechMerged": 6,
+  "fetchedAt": "2026-12-07T02:39:49Z",
+  "live": true,
+  "repos": 132,
+  "followers": 125,
+  "mergedThirdParty": 585,
+  "mergedTotal": 808,
+  "bigTechMerged": 7,
   "bigTechByOrg": {
     "vercel": 2,
     "Dokploy": 2,
     "reduxjs": 1,
-    "mattermost": 1
+    "mattermost": 2
   }
 }

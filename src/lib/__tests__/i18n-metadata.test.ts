@@ -55,19 +55,19 @@ describe("i18n 3 locales (RF-08)", () => {
 describe("metadata por idioma (F-T7)", () => {
 	it("pt-BR: title/description/OG locale pt_BR", () => {
 		const m = buildLocaleMetadata("pt-BR");
-		expect(m.title).toContain("Full Stack");
-		expect(m.openGraph.locale).toBe("pt_BR");
+		expect(String(m.title)).toContain("Full Stack");
+		expect(m.openGraph?.locale).toBe("pt_BR");
 	});
 
 	it("en-US: OG locale en_US", () => {
 		const m = buildLocaleMetadata("en-US");
-		expect(m.openGraph.locale).toBe("en_US");
+		expect(m.openGraph?.locale).toBe("en_US");
 	});
 
 	it("es-ES: OG locale es_ES, título em espanhol", () => {
 		const m = buildLocaleMetadata("es-ES");
-		expect(m.openGraph.locale).toBe("es_ES");
-		expect(m.title.toLowerCase()).toContain("desarrollador");
+		expect(m.openGraph?.locale).toBe("es_ES");
+		expect(String(m.title).toLowerCase()).toContain("desarrollador");
 	});
 
 	it("hreflang alternates cobrem os 3 idiomas", () => {
