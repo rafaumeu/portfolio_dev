@@ -24,7 +24,7 @@
 .nav-brand {
 	display: inline-flex;
 	align-items: baseline;
-	gap: var(--rdz-space-12);
+	gap: var(--rdz-space-32);
 }
 
 .nav-brand-logo {

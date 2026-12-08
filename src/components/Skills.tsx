@@ -27,7 +27,6 @@ export default function Skills() {
 				<p className="eyebrow">{t("skills.eyebrow")}</p>
 				<h2 className="section-title">{t("skills.title")}</h2>
 				<p className="section-sub">{t("skills.sub")}</p>
-				<p className="chip-row-label">{t("skills.stackLabel")}</p>
 				<ul className="chip-row" aria-label={t("skills.stackLabel")}>
 					{stack.map((skill) => (
 						<li key={skill} className="chip">
@@ -35,7 +34,6 @@ export default function Skills() {
 						</li>
 					))}
 				</ul>
-				<p className="chip-row-label">{t("skills.qualityLabel")}</p>
 				<ul className="chip-row" aria-label={t("skills.qualityLabel")}>
 					{quality.map((skill) => (
 						<li key={skill} className="chip">

@@ -3,7 +3,7 @@
 .hero {
 	max-width: var(--rdz-layout-max-content);
 	margin: 0 auto;
-	padding: var(--rdz-space-96) var(--rdz-space-24) 0;
+	padding: 152px var(--rdz-space-24) 0;
 	display: grid;
 	grid-template-columns: 1.9fr 1fr;
 	gap: var(--rdz-space-32);
@@ -47,7 +47,7 @@
 .hero-identity {
 	font-size: 23px;
 	font-weight: 600;
-	color: var(--rdz-brand-accent);
+	color: var(--rdz-text-primary);
 }
 
 .hero-paragraph {
