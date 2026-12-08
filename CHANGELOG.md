@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.1.0 — Visual redesign RDZ (feat/portfolio-figma)
+
+Reimplementação visual fiel ao Figma RDZ (SPEC-FIDELIDADE-VISUAL v1.0.0): tokens RDZ exatos, hero/trajetória/works 2×2, rotas /sobre e /open-source, header/tema/página em conformidade AA.
+
+### Added
+- Tokens RDZ 34/34 exatos do Figma (`tokens.css`) com camada de compat para nomes antigos.
+- Rotas dedicadas `/sobre` e `/open-source` (home enxuta conforme SPEC §3).
+- Gates de teste adaptados a tokens RDZ e novas rotas.
+
+### Changed
+- Header/hero/trajetória/works/footer reescritos em RDZ; Geist self-hosted.
+- Home com 5 seções SPEC (export estático correto).
+
+### Fixed (review independente t_ec130fc6)
+- FIND-01: badges de tipo PR (`.oss-type-fix/feat/docs`) hardcoded Tailwind (1.11–1.48:1) → tokens RDZ de estado (`--rdz-state-error/success/info`) com fundo `color-mix` 12% — WCAG AA 4.70–9.19:1 nos dois temas.
+- Badge de contagem open source: violeta hardcoded → `--rdz-brand-secondary` (mesma regra de tokens).
+- `.oss-card-meta`: `opacity 0.6` → `var(--rdz-text-secondary)` (7 violações AA pré-existentes no tema light).
+
+### Fixed (CodeRabbit, pré-push)
+- Preview de projeto (painel dark fixo): textos agora em constantes dark `--rdz-text-preview-secondary`/`--rdz-brand-preview` — 8 violações AA no tema light (3.89/2.54:1 → 11.91/10.19:1).
+- Nav: âncoras `#home/#projects/#competencias` → `/#…` + fallback de navegação no Contato (antes no-op em /sobre e /open-source).
+- Token morto `--project-shadow` removido (conflito de cascata light/dark, zero consumidores).
+
+### Qualidade (evidência)
+Review independente: visual diff 90.73% (≥85%), a11y AA 0 violações (home/sobre/blog/open-source pós-fix), tokens 34/34, 5/5 commits assinados, build 15 rotas, vitest 42/42, e2e 9/9.
+
+> Limitação conhecida: dev server (`next dev`) com `output:'export'` pré-renderiza componentes de outras rotas na home (FIND-02, não afeta produção).
+
 ## 2.0.0 — Portfolio 2.0 (feat/portfolio-2.0)
 
 Redesign completo com honestidade profissional verificável, i18n PT/EN/ES e performance de primeiro paint.

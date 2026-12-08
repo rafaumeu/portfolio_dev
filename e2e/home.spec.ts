@@ -28,23 +28,49 @@ async function loadWithLocale(page: Page, locale: string) {
 
 test.describe("home — 3 idiomas (RF-08)", () => {
 	for (const locale of ["pt-BR", "en-US", "es-ES"]) {
-		test(`carrega em ${locale} com stats formatados por locale`, async ({ page }) => {
+		test(`carrega em ${locale} com headline e grade RDZ`, async ({ page }) => {
 			const consoleErrors: string[] = [];
 			page.on("console", (msg) => {
 				if (msg.type() === "error") consoleErrors.push(msg.text());
 			});
 			await loadWithLocale(page, locale);
 			await expect(page.locator("html")).toHaveAttribute("lang", locale);
-			const prs = await page.locator(".hero-stat-value").first().textContent();
-			if (locale === "en-US") {
-				expect(prs?.trim()).toBe("1,363");
-			} else {
-				expect(prs?.trim()).toBe("1.363");
-			}
+			// Home RDZ: hero 2 col + 4 painéis de trabalho (SPEC §3)
+			await expect(page.locator(".hero-headline")).toBeVisible();
+			await expect(page.locator(".work-card")).toHaveCount(4);
 			// zero erros de console (RF-09)
 			expect(consoleErrors, `erros de console: ${consoleErrors.join(" | ")}`).toEqual([]);
 		});
 	}
+});
+
+test("probes runtime RDZ: tokens servidos, header flex, Geist (SPEC §6.2)", async ({ page }) => {
+	await loadWithLocale(page, "pt-BR");
+	const css = await page.evaluate(async () => {
+		const sheets = Array.from(
+			document.styleSheets as unknown as Iterable<{ href: string | null }>,
+		);
+		const sheet = sheets.find((s) => s.href?.includes("_next"));
+		return sheet && sheet.href ? await (await fetch(sheet.href)).text() : "";
+	});
+	expect(css).toContain("--rdz-brand-accent");
+	expect(css.toLowerCase()).toContain("#52e3da");
+	const headerDisplay = await page
+		.locator(".nav-inner")
+		.evaluate((el) => getComputedStyle(el).display);
+	expect(headerDisplay).toBe("flex");
+	const font = await page
+		.locator(".hero-headline")
+		.evaluate((el) => getComputedStyle(el).fontFamily);
+	expect(font.toLowerCase()).toContain("geist");
+});
+
+test("rotas migradas: /sobre e /open-source respondem (SPEC §5)", async ({ page }) => {
+	await page.addInitScript(() => localStorage.setItem("locale", "pt-BR"));
+	await page.goto("/sobre");
+	await expect(page.getByRole("heading", { name: /sobre mim/i })).toBeVisible();
+	await page.goto("/open-source");
+	await expect(page.getByRole("heading", { name: /open source/i })).toBeVisible();
 });
 
 test("toggle de idioma via UI (PT → EN → ES)", async ({ page }) => {
@@ -76,7 +102,7 @@ test("âncoras de seção sem overlay do header (RF-05.6)", async ({ page }) => 
 		.locator("#projects")
 		.evaluate((el) => parseInt(getComputedStyle(el).scrollMarginTop, 10));
 	expect(margin).toBeGreaterThanOrEqual(64);
-	await page.locator('a[href="#projects"], button').first();
+	await page.locator('a[href*="#projects"], button').first();
 	await page.evaluate(() => document.getElementById("projects")?.scrollIntoView());
 	await page.waitForTimeout(300);
 	const rect = await page

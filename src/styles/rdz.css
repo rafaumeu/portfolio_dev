@@ -1,0 +1,337 @@
+/* ============================================================
+   RDZ base — layout, tipografia de seção, botões (6 estados),
+   grade de trabalhos, chips, trajetória e CTA final.
+   Tokens vêm de tokens.css; NENHUM hex aqui.
+   ============================================================ */
+
+/* ---------- Container / seção ---------- */
+.rdz-container {
+	max-width: var(--rdz-layout-max-content);
+	margin: 0 auto;
+	padding-left: var(--rdz-space-24);
+	padding-right: var(--rdz-space-24);
+}
+
+.rdz-section {
+	padding-top: var(--rdz-space-96);
+	padding-bottom: var(--rdz-space-24);
+}
+
+.eyebrow {
+	display: block;
+	font-size: 13px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--rdz-brand-accent);
+	margin-bottom: var(--rdz-space-12);
+}
+
+.section-title {
+	font-size: 36px;
+	font-weight: 700;
+	line-height: 1.15;
+	letter-spacing: -0.01em;
+	color: var(--rdz-text-primary);
+	margin-bottom: var(--rdz-space-12);
+}
+
+.section-sub {
+	font-size: 17px;
+	font-weight: 400;
+	color: var(--rdz-text-secondary);
+	max-width: 640px;
+}
+
+/* ---------- Botões (SPEC §4: 6 estados) ---------- */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--rdz-space-8);
+	font-family: inherit;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1;
+	padding: 16px 24px;
+	border-radius: var(--rdz-radius-12);
+	border: 1px solid transparent;
+	cursor: pointer;
+	transition:
+		background-color 0.15s ease,
+		border-color 0.15s ease,
+		color 0.15s ease;
+}
+
+.btn-primary {
+	background-color: var(--rdz-brand-accent);
+	color: var(--rdz-text-on-accent);
+}
+.btn-primary:hover {
+	background-color: var(--rdz-brand-hover);
+}
+.btn-primary:active {
+	background-color: var(--rdz-brand-pressed);
+}
+
+.btn-secondary {
+	background-color: var(--rdz-surface-card);
+	border-color: var(--rdz-border-subtle);
+	color: var(--rdz-text-primary);
+}
+.btn-secondary:hover {
+	background-color: var(--rdz-surface-hover);
+}
+.btn-secondary:active {
+	border-color: var(--rdz-border-strong);
+}
+.btn-secondary:disabled {
+	color: var(--rdz-text-disabled);
+	background-color: var(--rdz-surface-disabled);
+	cursor: not-allowed;
+}
+
+.btn:focus-visible {
+	outline: 2px solid var(--rdz-border-focus);
+	outline-offset: 2px;
+}
+
+a.btn {
+	text-decoration: none;
+}
+
+/* ---------- Trabalhos Selecionados ---------- */
+.works-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--rdz-space-24);
+	margin-top: var(--rdz-space-40);
+}
+
+.work-card {
+	background-color: var(--rdz-surface-card);
+	border: 1px solid var(--rdz-border-subtle);
+	border-radius: var(--rdz-radius-card);
+	padding: var(--rdz-space-16);
+	display: flex;
+	flex-direction: column;
+	gap: var(--rdz-space-16);
+}
+
+/* Painel preview escuro — MESMO tom dark em ambos os temas (SPEC §3) */
+.work-preview {
+	background-color: var(--rdz-surface-preview);
+	border: 1px solid var(--rdz-border-preview);
+	border-radius: var(--rdz-radius-12);
+	padding: var(--rdz-space-24);
+	min-height: 220px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	gap: var(--rdz-space-12);
+}
+
+.work-preview-index {
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--rdz-brand-preview);
+}
+
+.work-preview-title {
+	font-size: 42px;
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: -0.01em;
+	color: var(--rdz-text-preview);
+}
+
+.work-preview-stack {
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--rdz-text-preview-secondary);
+}
+
+.work-title {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--rdz-text-primary);
+}
+
+.work-description {
+	font-size: 16px;
+	font-weight: 400;
+	color: var(--rdz-text-secondary);
+}
+
+.work-link {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--rdz-brand-accent);
+	margin-top: auto;
+}
+.work-link:hover {
+	color: var(--rdz-brand-hover);
+}
+.work-nolink {
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--rdz-text-disabled);
+	margin-top: auto;
+}
+
+/* ---------- Competências (chips) ---------- */
+.chip {
+	display: inline-flex;
+	align-items: center;
+	font-size: 14px;
+	font-weight: 500;
+	padding: 10px 18px;
+	border-radius: var(--rdz-radius-12);
+	border: 1px solid var(--rdz-border-subtle);
+	background-color: var(--rdz-surface-card);
+	color: var(--rdz-text-primary);
+}
+
+.chip-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rdz-space-12);
+	margin-top: var(--rdz-space-16);
+}
+
+.chip-row-label {
+	font-size: 12px;
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--rdz-text-secondary);
+	margin-top: var(--rdz-space-24);
+}
+
+/* ---------- Trajetória ---------- */
+.journey-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rdz-space-16);
+	margin-top: var(--rdz-space-32);
+}
+
+/* ---------- CTA final ---------- */
+.cta-card {
+	background-color: var(--rdz-surface-card);
+	border: 1px solid var(--rdz-border-subtle);
+	border-radius: var(--rdz-radius-card);
+	padding: var(--rdz-space-48);
+	margin-top: var(--rdz-space-64);
+}
+
+.cta-title {
+	font-size: 38px;
+	font-weight: 700;
+	line-height: 1.15;
+	color: var(--rdz-text-primary);
+	margin-bottom: var(--rdz-space-12);
+}
+
+.cta-text {
+	font-size: 18px;
+	font-weight: 400;
+	color: var(--rdz-text-secondary);
+	margin-bottom: var(--rdz-space-32);
+	max-width: 640px;
+}
+
+.cta-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--rdz-space-16);
+}
+
+/* ---------- Mobile (390) ---------- */
+@media (max-width: 768px) {
+	.rdz-container {
+		padding-left: 20px;
+		padding-right: 20px;
+	}
+
+	.rdz-section {
+		padding-top: var(--rdz-space-64);
+	}
+
+	.section-title {
+		font-size: 28px;
+	}
+
+	.works-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.work-preview-title {
+		font-size: 28px;
+	}
+
+	.work-preview {
+		min-height: 0;
+	}
+
+	.work-title {
+		font-size: 18px;
+	}
+
+	.work-description {
+		font-size: 15px;
+	}
+
+	.cta-card {
+		padding: var(--rdz-space-24);
+	}
+
+	.cta-title {
+		font-size: 28px;
+	}
+
+	.btn {
+		width: 100%;
+	}
+
+	.cta-actions .btn,
+	.journey-actions .btn {
+		width: 100%;
+	}
+}
+
+/* ---------- Footer (1 linha) ---------- */
+.rdz-footer {
+	border-top: 1px solid var(--rdz-border-subtle);
+	padding-top: var(--rdz-space-24);
+	padding-bottom: var(--rdz-space-24);
+	margin-top: var(--rdz-space-96);
+}
+
+.rdz-footer-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--rdz-space-12);
+	font-size: 14px;
+	font-weight: 400;
+	color: var(--rdz-text-secondary);
+}
+
+.rdz-footer-links {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rdz-space-8);
+}
+
+.rdz-footer-links a {
+	color: var(--rdz-text-secondary);
+}
+.rdz-footer-links a:hover {
+	color: var(--rdz-brand-accent);
+}

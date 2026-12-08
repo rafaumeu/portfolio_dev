@@ -1,56 +1,131 @@
 /* ============================================================
-   Design tokens — Portfólio 2.0 (SPEC RF-06 / DESIGN-SYSTEM.md)
-   Única fonte de verdade de cor/espaço/raio/motion.
-   (F1: variáveis de tema antes duplicadas em globals.css foram
-   consolidadas aqui com os valores efetivos verificados em QA.)
+   Design tokens RDZ — Portfolio 2.0 (SPEC-FIDELIDADE-VISUAL v1.0.0)
+   Extraídos literalmente da página "Developer handoff" do Figma
+   (file lxKiE0sAP1YdsbXUjPZkJo). Única fonte de verdade de cor.
    ============================================================ */
 
+:root {
+	--rdz-surface-page: #F7F9FC;
+	--rdz-surface-card: #FFFFFF;
+	--rdz-text-secondary: #475569;
+	--rdz-text-primary: #102033;
+	--rdz-brand-accent: #087F80;
+	--rdz-text-on-accent: #FFFFFF;
+	--rdz-border-subtle: #DCE5EE;
+	--rdz-brand-secondary: #4F46B2;
+	--rdz-surface-hover: #E9F0F6;
+	--rdz-brand-hover: #066B6C;
+	--rdz-brand-pressed: #055657;
+	--rdz-border-focus: #087F80;
+	--rdz-border-strong: #768599;
+	--rdz-state-success: #16734A;
+	--rdz-state-warning: #88570A;
+	--rdz-state-error: #B42338;
+	--rdz-state-info: #4F46B2;
+	--rdz-text-disabled: #62748A;
+	--rdz-surface-disabled: #E6EDF4;
+}
+
+[data-theme="dark"] {
+	--rdz-surface-page: #0B1220;
+	--rdz-surface-card: #131F32;
+	--rdz-text-secondary: #AABBD0;
+	--rdz-text-primary: #F1F5FB;
+	--rdz-brand-accent: #52E3DA;
+	--rdz-text-on-accent: #07191D;
+	--rdz-border-subtle: #273951;
+	--rdz-brand-secondary: #ACB8FF;
+	--rdz-surface-hover: #203149;
+	--rdz-brand-hover: #7DEBE3;
+	--rdz-brand-pressed: #2BCAC0;
+	--rdz-border-focus: #52E3DA;
+	--rdz-border-strong: #64748B;
+	--rdz-state-success: #69E2AD;
+	--rdz-state-warning: #F6CC72;
+	--rdz-state-error: #FF9CA8;
+	--rdz-state-info: #ACB8FF;
+	--rdz-text-disabled: #8493A7;
+	--rdz-surface-disabled: #202D40;
+}
+
+/* Painel de preview de projeto: MESMO tom dark nos dois temas (SPEC §3).
+   Textos do preview em constantes dark (a11y AA): painel fixo escuro não pode
+   usar tokens reativos ao tema claro (review CodeRabbit — 8 violações light). */
 :root,
 [data-theme="dark"] {
-	/* Cores de superfície/texto (valores efetivos pré-consolidação) */
-	--bg-dark: #0a0a0a;
-	--bg-base: #0B1220;
-	--bg-surface: #111A2E;
-	--bg-surface-2: #18233C;
-	--surface-card: #181818;
-	--card-bg: #111111;
-	--border-subtle: #2a2a2a;
-	--border: #2a2a2a;
-	--text-primary: #ffffff;
-	--text-secondary: #a3aec6;
-	--text-muted: #9ca3af;
-	--muted: #9ca3af;
+	--rdz-surface-preview: #0B1220;
+	--rdz-border-preview: #273951;
+	--rdz-text-preview: #F1F5FB;
+	--rdz-text-preview-secondary: #B4C0D4;
+	--rdz-brand-preview: #52E3DA;
+}
 
-	/* Acentos */
-	--accent: #8B5CF6;
-	--accent-purple: #a855f7;
-	--accent-violet: #8B5CF6;
-	--accent-cyan: #06b6d4;
-	--accent-pink: #ec4899;
-	--accent-ink: #0B1220;
+/* Constantes (ambos os temas) + camada de compat dos nomes antigos. */
+:root {
+	/* Espaçamento (escala RDZ) */
+	--rdz-space-4: 4px;
+	--rdz-space-8: 8px;
+	--rdz-space-12: 12px;
+	--rdz-space-16: 16px;
+	--rdz-space-20: 20px;
+	--rdz-space-24: 24px;
+	--rdz-space-32: 32px;
+	--rdz-space-40: 40px;
+	--rdz-space-48: 48px;
+	--rdz-space-64: 64px;
+	--rdz-space-72: 72px;
+	--rdz-space-96: 96px;
 
-	/* Componentes */
-	--badge-available-bg: #0d3320;
-	--badge-available-dot: #22c55e;
-	--badge-available-hover: rgba(34, 197, 94, 0.15);
-	--cta-primary-bg: #7c3aed;
-	--cta-primary-text: #fff;
-	--cta-fiverr-bg: #098049;
-	--cta-fiverr-text: #fff;
-	--fiverr-brand: #1dbf73;
-	--fiverr-brand-hover: #19a463;
-	--submit-text: #fff;
-	--nav-bg: rgba(10, 10, 10, 0.9);
-	--nav-mobile-bg: radial-gradient(
-		ellipse at center,
-		rgba(20, 20, 30, 0.95) 0%,
-		rgba(10, 10, 20, 0.98) 100%
-	);
-	--project-shadow: rgba(0, 0, 0, 0.15);
-	--cert-featured-border: rgba(168, 85, 247, 0.25);
-	--cert-featured-bg: rgba(168, 85, 247, 0.05);
+	/* Raios e layout */
+	--rdz-radius-12: 12px;
+	--rdz-radius-card: 20px;
+	--rdz-layout-max-content: 1120px;
 
-	/* Espaçamento (escala 4px) */
+	/* --- Compat: nomes antigos → RDZ (herdam o tema ativo) --- */
+	--bg-dark: var(--rdz-surface-page);
+	--bg-base: var(--rdz-surface-page);
+	--bg-surface: var(--rdz-surface-card);
+	--bg-surface-2: var(--rdz-surface-hover);
+	--bg-card: var(--rdz-surface-card);
+	--bg-secondary: var(--rdz-surface-hover);
+	--surface-card: var(--rdz-surface-card);
+	--card-bg: var(--rdz-surface-card);
+	--border-subtle: var(--rdz-border-subtle);
+	--border: var(--rdz-border-subtle);
+	--text-primary: var(--rdz-text-primary);
+	--text-secondary: var(--rdz-text-secondary);
+	--text-muted: var(--rdz-text-secondary);
+	--muted: var(--rdz-text-secondary);
+
+	--accent: var(--rdz-brand-accent);
+	--accent-purple: var(--rdz-brand-accent);
+	--accent-violet: var(--rdz-brand-secondary);
+	--accent-cyan: var(--rdz-brand-accent);
+	--accent-cyan-dark: var(--rdz-brand-accent);
+	--accent-pink: var(--rdz-brand-accent);
+	--accent-ink: var(--rdz-text-on-accent);
+
+	--badge-available-bg: var(--rdz-surface-card);
+	--badge-available-dot: var(--rdz-state-success);
+	--badge-available-hover: var(--rdz-surface-hover);
+	--cta-primary-bg: var(--rdz-brand-accent);
+	--cta-primary-text: var(--rdz-text-on-accent);
+	--cta-fiverr-bg: var(--rdz-brand-accent);
+	--cta-fiverr-text: var(--rdz-text-on-accent);
+	--fiverr-brand: var(--rdz-brand-accent);
+	--fiverr-brand-hover: var(--rdz-brand-hover);
+	--submit-text: var(--rdz-text-on-accent);
+	--nav-bg: var(--rdz-surface-page);
+	--nav-mobile-bg: var(--rdz-surface-page);
+	--cert-featured-border: var(--rdz-border-subtle);
+	--cert-featured-bg: var(--rdz-surface-hover);
+
+	/* Fontes: Geist (pacote `geist`, self-hosted — offline-safe). */
+	--font-geist: var(--font-geist-sans), "Geist", "Inter", sans-serif;
+	--font-inter: var(--font-geist-sans), "Geist", "Inter", sans-serif;
+	--font-ibm-plex-mono: ui-monospace, "SFMono-Regular", monospace;
+
+	/* Escala antiga (espaço/raio) mantida para CSS legado */
 	--space-1: 4px;
 	--space-2: 8px;
 	--space-3: 12px;
@@ -59,8 +134,6 @@
 	--space-8: 32px;
 	--space-12: 48px;
 	--space-16: 64px;
-
-	/* Raios */
 	--radius-sm: 8px;
 	--radius-md: 12px;
 	--radius-lg: 16px;
@@ -73,50 +146,7 @@
 	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-theme="light"] {
-	--bg-dark: #ffffff;
-	--bg-base: #F7F9FC;
-	--bg-surface: #ffffff;
-	--bg-surface-2: #EDF1F7;
-	--surface-card: #f3f4f6;
-	--card-bg: #f9fafb;
-	--border-subtle: #d1d5db;
-	--border: #d1d5db;
-	--text-primary: #0a0a0a;
-	--text-secondary: #475467;
-	--text-muted: #52525b;
-	--muted: #52525b;
-
-	--accent: #7C3AED;
-	--accent-purple: #7c3aed;
-	--accent-violet: #7C3AED;
-	--accent-cyan: #0891b2; /* AA sobre fundos claros */
-	--accent-pink: #db2777;
-	--accent-ink: #ffffff;
-
-	--badge-available-bg: #dcfce7;
-	--badge-available-dot: #16a34a;
-	--badge-available-hover: rgba(22, 163, 74, 0.1);
-	--cta-primary-bg: #7c3aed;
-	--cta-primary-text: #fff;
-	--cta-fiverr-bg: #098049;
-	--cta-fiverr-text: #fff;
-	--fiverr-brand: #098049;
-	--fiverr-brand-hover: #065f36;
-	--submit-text: #fff;
-	--nav-bg: rgba(255, 255, 255, 0.9);
-	--nav-mobile-bg: radial-gradient(
-		ellipse at center,
-		rgba(243, 244, 246, 0.95) 0%,
-		rgba(255, 255, 255, 0.98) 100%
-	);
-	--project-shadow: rgba(0, 0, 0, 0.08);
-	--cert-featured-border: rgba(124, 58, 237, 0.3);
-	--cert-featured-bg: rgba(124, 58, 237, 0.04);
-}
-
-/* Fade-in revelado no primeiro paint — sem dependência de JS (LCP mobile).
-   Duração 0.5s igual ao framer-motion anterior. */
+/* Fade-in revelado no primeiro paint — sem dependência de JS (LCP mobile). */
 @keyframes motion-fade-up {
 	from {
 		opacity: 0;

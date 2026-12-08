@@ -1,9 +1,8 @@
 @import "./../styles/tokens.css";
+@import "./../styles/rdz.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* === Theme variables: consolidadas em src/styles/tokens.css (F1) === */
 
 /* === Reset === */
 *,
@@ -19,9 +18,9 @@ html {
 }
 
 body {
-	background-color: var(--bg-dark);
-	color: var(--text-primary);
-	font-family: var(--font-inter), "Inter", sans-serif;
+	background-color: var(--rdz-surface-page);
+	color: var(--rdz-text-primary);
+	font-family: var(--font-geist-sans), "Geist", sans-serif;
 	line-height: 1.6;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
@@ -47,11 +46,11 @@ img {
 	left: 16px;
 	z-index: 9999;
 	padding: 8px 16px;
-	background: var(--accent-purple);
-	color: var(--text-primary);
+	background: var(--rdz-brand-accent);
+	color: var(--rdz-text-on-accent);
 	font-size: 14px;
 	font-weight: 500;
-	border-radius: 4px;
+	border-radius: var(--rdz-radius-12);
 	transition: top 0.2s ease;
 }
 
@@ -66,7 +65,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-	outline: 2px solid var(--accent-purple);
+	outline: 2px solid var(--rdz-border-focus);
 	outline-offset: 2px;
 }
 
@@ -80,30 +79,12 @@ select:focus-visible,
 		transition-duration: 0.01ms !important;
 		scroll-behavior: auto !important;
 	}
-
-	.hero-badge-dot {
-		animation: none !important;
-	}
 }
 
-/* Header fixo: âncoras não podem ficar sob o header (RF-05.6 / DS layout) */
+/* Âncoras não podem ficar sob o header */
 section[id],
 [id="projects"],
-[id="contact"],
-[id="home"],
-[id="about"],
-[id="certifications"] {
+[id="competencias"],
+[id="contact"] {
 	scroll-margin-top: 80px;
-}
-
-@media (max-width: 768px) {
-	.nav-inner,
-	.hero,
-	.projects-section,
-	.about-section,
-	.contact-section,
-	.footer-section {
-		padding-left: 24px;
-		padding-right: 24px;
-	}
 }

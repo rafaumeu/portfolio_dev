@@ -4,9 +4,9 @@ import type { Locale } from "@/i18n";
 import { useTranslation } from "@/i18n";
 
 const LOCALE_LABELS: Record<Locale, string> = {
-	"pt-BR": "🇧🇷 PT",
-	"en-US": "🇺🇸 EN",
-	"es-ES": "🇪🇸 ES",
+	"pt-BR": "PT",
+	"en-US": "EN",
+	"es-ES": "ES",
 };
 
 const LOCALE_TITLES: Record<Locale, string> = {
@@ -24,7 +24,7 @@ export default function LanguageToggle() {
 		<div className="language-toggle" role="group" aria-label="Language selector">
 			{locales.map((l, i) => (
 				<span key={l}>
-					{i > 0 && <span className="lang-separator">|</span>}
+					{i > 0 && <span className="lang-separator">/</span>}
 					<button
 						onClick={() => setLocale(l)}
 						className={l === locale ? "lang-active" : "lang-inactive"}

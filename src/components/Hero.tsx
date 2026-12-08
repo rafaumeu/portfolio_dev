@@ -1,76 +1,88 @@
 "use client";
 
-import Image from "next/image";
 import { useTranslation } from "@/i18n";
-import { heroStats } from "@/lib/metrics";
+import { FaGithub, FaLinkedinIn, FaPlay } from "react-icons/fa";
 import "@/styles/hero.css";
 
-export default function Hero() {
-	const { t, locale } = useTranslation();
+const GITHUB_URL = "https://github.com/rafaumeu";
+const LINKEDIN_URL =
+	"https://www.linkedin.com/in/rafael-dias-zendron-528290132/";
+const CV_URL = "/cv-rafael-zendron.pdf";
+/** Vídeo sob demanda — pedido por e-mail (não inventamos URL de vídeo). */
+const VIDEO_MAILTO =
+	"mailto:rafael.zendron22@gmail.com?subject=V%C3%ADdeo%20de%20apresenta%C3%A7%C3%A3o";
 
-	// Métricas honestas — fonte única src/lib/metrics.ts (SPEC RF-02),
-	// formatadas por locale via Intl.NumberFormat.
-	const STATS = heroStats(locale);
+export default function Hero() {
+	const { t } = useTranslation();
+
+	const scrollToProjects = () => {
+		document
+			.getElementById("projects")
+			?.scrollIntoView({ behavior: "smooth" });
+	};
 
 	return (
 		<section className="hero" id="home">
-			<div className="hero-photo-wrapper">
-				<Image
-					src="/images/profile.jpg"
-					alt="Rafael Dias Zendron"
-					width={160}
-					height={160}
-					className="hero-photo"
-					priority
-				/>
+			<div className="hero-copy">
+				<p className="hero-badge">
+					<span className="hero-badge-dot" aria-hidden="true" />
+					{t("hero.badge")}
+				</p>
+				<h1 className="hero-headline">{t("hero.headline")}</h1>
+				<p className="hero-identity">{t("hero.identity")}</p>
+				<p className="hero-paragraph">{t("hero.paragraph")}</p>
+				<div className="hero-ctas">
+					<button
+						onClick={scrollToProjects}
+						className="btn btn-primary"
+						type="button"
+					>
+						{t("hero.ctaProjects")}
+					</button>
+					<a
+						href={CV_URL}
+						download="Rafael-Dias-Zendron-CV.pdf"
+						className="btn btn-secondary"
+					>
+						{t("hero.ctaCV")}
+					</a>
+				</div>
+				<ul className="hero-social">
+					<li>
+						<a
+							href={GITHUB_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<FaGithub aria-hidden="true" />
+							{t("hero.social.github")}
+						</a>
+					</li>
+					<li>
+						<a
+							href={LINKEDIN_URL}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<FaLinkedinIn aria-hidden="true" />
+							{t("hero.social.linkedin")}
+						</a>
+					</li>
+					<li>
+						<a href={VIDEO_MAILTO}>
+							<FaPlay aria-hidden="true" />
+							{t("hero.social.video")}
+						</a>
+					</li>
+				</ul>
 			</div>
-			<div className="hero-badge">
-				<span className="hero-badge-dot" />
-				{t("hero.badge")}
-			</div>
-			<h1 className="hero-headline">{t("hero.headline")}</h1>
-			<p className="hero-subtitle">{t("hero.subtitle")}</p>
-			<div className="hero-stats">
-				{STATS.map((stat) => (
-					<div key={stat.key} className="hero-stat">
-						<span className="hero-stat-value">{stat.value}</span>
-						<span className="hero-stat-label">
-							{t(`hero.stats.${stat.key}`)}
-						</span>
-					</div>
-				))}
-			</div>
-			<div className="hero-ctas">
-				<button
-					onClick={() =>
-						document
-							.getElementById("projects")
-							?.scrollIntoView({ behavior: "smooth" })
-					}
-					className="cta-primary"
-					type="button"
-				>
-					{t("hero.ctaProjects")}
-				</button>
-				<a
-					href="/cv-rafael-zendron.pdf"
-					download="Rafael-Dias-Zendron-CV.pdf"
-					className="cta-secondary"
-				>
-					{t("hero.ctaCV")}
-				</a>
-				<button
-					onClick={() =>
-						document
-							.getElementById("contact")
-							?.scrollIntoView({ behavior: "smooth" })
-					}
-					className="cta-secondary"
-					type="button"
-				>
-					{t("hero.ctaContact")}
-				</button>
-			</div>
+			<aside className="hero-card" aria-label={t("hero.card.name")}>
+				<span className="hero-card-logo">{t("hero.card.brand")}</span>
+				<span className="hero-card-name">{t("hero.card.name")}</span>
+				<span className="hero-card-tagline">{t("hero.card.tagline")}</span>
+				<span className="hero-card-location">{t("hero.card.location")}</span>
+				<span className="hero-card-remote">{t("hero.card.remote")}</span>
+			</aside>
 		</section>
 	);
 }

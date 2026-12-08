@@ -27,13 +27,8 @@
 	border-radius: 999px;
 	font-size: 0.85rem;
 	font-weight: 600;
-	background: rgba(109, 40, 217, 0.1);
-	color: #6D28D9;
-}
-
-[data-theme="dark"] .opensource-count {
-	background: rgba(167, 139, 250, 0.15);
-	color: #C4B5FD;
+	background: color-mix(in srgb, var(--rdz-brand-secondary) 12%, transparent);
+	color: var(--rdz-brand-secondary);
 }
 
 .opensource-grid {
@@ -82,19 +77,21 @@
 	padding: 0.15rem 0.55rem;
 	border-radius: 999px;
 	white-space: nowrap;
-	background: var(--muted, rgba(128, 128, 128, 0.12));
+	background: color-mix(in srgb, currentColor 12%, transparent);
 }
 
+/* Badges de tipo PR: tokens RDZ de estado (AA ≥4.5:1 sobre page/card bg —
+   revisão t_ec130fc6 FIND-01; ratios verificados: 4.70–9.19:1). */
 .oss-type-fix {
-	color: #ef4444;
+	color: var(--rdz-state-error);
 }
 
 .oss-type-feat {
-	color: #22c55e;
+	color: var(--rdz-state-success);
 }
 
 .oss-type-docs {
-	color: #3b82f6;
+	color: var(--rdz-state-info);
 }
 
 .oss-card-title {
@@ -106,7 +103,7 @@
 .oss-card-meta {
 	margin-top: auto;
 	font-size: 0.8rem;
-	opacity: 0.6;
+	color: var(--rdz-text-secondary);
 }
 
 @media (max-width: 640px) {
