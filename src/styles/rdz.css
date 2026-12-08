@@ -136,7 +136,7 @@ a.btn {
 	font-weight: 500;
 	letter-spacing: 0.12em;
 	text-transform: uppercase;
-	color: var(--rdz-brand-accent);
+	color: var(--rdz-brand-preview);
 }
 
 .work-preview-title {
@@ -150,7 +150,7 @@ a.btn {
 .work-preview-stack {
 	font-size: 14px;
 	font-weight: 500;
-	color: var(--rdz-brand-secondary);
+	color: var(--rdz-text-preview-secondary);
 }
 
 .work-title {

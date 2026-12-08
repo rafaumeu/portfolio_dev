@@ -46,16 +46,18 @@
 	--rdz-state-info: #ACB8FF;
 	--rdz-text-disabled: #8493A7;
 	--rdz-surface-disabled: #202D40;
-
-	--project-shadow: rgba(0, 0, 0, 0.35);
 }
 
-/* Painel de preview de projeto: MESMO tom dark nos dois temas (SPEC §3). */
+/* Painel de preview de projeto: MESMO tom dark nos dois temas (SPEC §3).
+   Textos do preview em constantes dark (a11y AA): painel fixo escuro não pode
+   usar tokens reativos ao tema claro (review CodeRabbit — 8 violações light). */
 :root,
 [data-theme="dark"] {
 	--rdz-surface-preview: #0B1220;
 	--rdz-border-preview: #273951;
 	--rdz-text-preview: #F1F5FB;
+	--rdz-text-preview-secondary: #B4C0D4;
+	--rdz-brand-preview: #52E3DA;
 }
 
 /* Constantes (ambos os temas) + camada de compat dos nomes antigos. */
@@ -115,7 +117,6 @@
 	--submit-text: var(--rdz-text-on-accent);
 	--nav-bg: var(--rdz-surface-page);
 	--nav-mobile-bg: var(--rdz-surface-page);
-	--project-shadow: rgba(11, 18, 32, 0.08);
 	--cert-featured-border: var(--rdz-border-subtle);
 	--cert-featured-bg: var(--rdz-surface-hover);
 

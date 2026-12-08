@@ -7,9 +7,9 @@ import ThemeToggle from "./ThemeToggle";
 import "@/styles/nav.css";
 
 const NAV_KEYS = [
-	{ labelKey: "nav.projects", href: "#projects" },
+	{ labelKey: "nav.projects", href: "/#projects" },
 	{ labelKey: "nav.experience", href: "/sobre" },
-	{ labelKey: "nav.services", href: "#competencias" },
+	{ labelKey: "nav.services", href: "/#competencias" },
 ];
 
 export default function Nav() {
@@ -61,13 +61,15 @@ export default function Nav() {
 	}, [isOpen, close]);
 
 	const scrollTo = (id: string) => {
-		document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+		const el = document.getElementById(id);
+		if (el) el.scrollIntoView({ behavior: "smooth" });
+		else window.location.assign(`/#${id}`);
 	};
 
 	return (
 		<nav className="nav" ref={navRef}>
 			<div className="nav-inner">
-				<a className="nav-brand" href="#home" onClick={close}>
+				<a className="nav-brand" href="/#home" onClick={close}>
 						<span className="nav-brand-logo">
 							{t("nav.brand")}
 							<span className="nav-brand-dot">.</span>

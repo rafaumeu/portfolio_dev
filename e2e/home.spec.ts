@@ -102,7 +102,7 @@ test("âncoras de seção sem overlay do header (RF-05.6)", async ({ page }) => 
 		.locator("#projects")
 		.evaluate((el) => parseInt(getComputedStyle(el).scrollMarginTop, 10));
 	expect(margin).toBeGreaterThanOrEqual(64);
-	await page.locator('a[href="#projects"], button').first();
+	await page.locator('a[href*="#projects"], button').first();
 	await page.evaluate(() => document.getElementById("projects")?.scrollIntoView());
 	await page.waitForTimeout(300);
 	const rect = await page
